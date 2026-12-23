@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Local</title><link rel="stylesheet" href="app.css">
+<style>
+  .cover { position: relative; height: 230px; flex: none; }
+  .cover img { width: 100%; height: 100%; }
+  .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0006, transparent 40%); }
+  .cover .bar { position: absolute; z-index: 1; top: 52px; left: 20px; right: 20px; display: flex; justify-content: space-between; }
+  .round { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .head { margin: -28px 16px 0; position: relative; z-index: 1; padding: 16px 18px; }
+  .head h1 { font-size: 23px; font-weight: 700; letter-spacing: -.025em; }
+  .facts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tabs { display: flex; gap: 24px; margin: 18px 20px 0; border-bottom: 1px solid var(--line); }
+  .tabs span { padding: 0 0 10px; font-weight: 600; color: var(--muted); }
+  .tabs span.on { color: var(--ink); box-shadow: inset 0 -2.5px 0 var(--accent); }
+  .dish { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .dish img { width: 92px; height: 92px; border-radius: 14px; flex: none; }
+  .dish h3 { font-size: 16px; font-weight: 700; }
+  .dish p.d { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  .dish .pr { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+  .dish s { color: var(--muted); font-size: 13px; }
+  .add { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; margin-left: auto; align-self: flex-end; flex: none; }
+  .cart { position: absolute; left: 16px; right: 16px; bottom: 26px; height: 58px; border-radius: 99px; background: var(--ink); color: #fff; display: flex; align-items: center; padding: 0 8px 0 22px; gap: 10px; font-weight: 600; }
+  .cart .n { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 13px; }
+  .cart .go { margin-left: auto; height: 42px; padding: 0 18px; border-radius: 99px; background: #fff; color: var(--ink); display: flex; align-items: center; }
+</style></head>
+<body>
+<div class="phone">
+  <div class="cover"><img src="../img/pizza.jpg" alt="">
+    <div class="bar"><span class="round"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></span><span class="round"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span></div>
+  </div>
+  <div class="card head">
+    <div class="row between"><h1>Pizzería Don Mateo</h1><span class="row" style="gap:4px;font-weight:700"><svg class="ic ic--fill stars" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>4.6</span></div>
+    <p class="muted" style="font-size:14px;margin-top:2px">Av. Corrientes<span class="dot-sep"></span>25-35 min<span class="dot-sep"></span>12 reseñas</p>
+    <div class="facts"><span class="badge badge--grey">QR</span><span class="badge badge--grey">Tarjeta</span><span class="badge badge--green">Cerca tuyo</span></div>
+  </div>
+  <div class="tabs"><span class="on">Menú</span><span>Reseñas</span><span>Info</span></div>
+  <div class="scroll">
+    <div class="dish"><img src="../img/pizza.jpg" alt=""><div class="grow"><div class="row"><h3>Pizza Vegetariana</h3><span class="badge badge--accent">Nuevo</span></div><p class="d">Pizza vegetariana con ingredientes variados</p><div class="pr"><span class="price">$2.784</span><s>$3.480</s><span class="badge badge--accent" style="height:22px">-20%</span></div></div><span class="add"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></div>
+    <div class="dish"><img src="../img/hamburga.jpg" alt=""><div class="grow"><h3>Hamburguesa con Queso</h3><p class="d">Hamburguesa clásica con queso y papas fritas</p><div class="pr"><span class="price">$3.720</span></div></div><span class="add"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></div>
+    <div class="dish"><img src="../img/pasta.jpg" alt=""><div class="grow"><h3>Pasta Cremosa</h3><p class="d">Deliciosa pasta con salsa cremosa</p><div class="pr"><span class="price">$2.950</span></div></div><span class="add"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></div>
+  </div>
+  <div class="cart"><span class="n">2</span>Ver pedido<span class="go">$6.504</span></div>
+</div>
+</body></html>

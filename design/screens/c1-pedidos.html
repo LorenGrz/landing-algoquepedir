@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Pedidos</title><link rel="stylesheet" href="app.css">
+<style>
+  .hd { display: flex; align-items: flex-end; justify-content: space-between; }
+  .hd h1 { font-size: 30px; font-weight: 700; letter-spacing: -.03em; }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; }
+  .col { background: #e3e6eb; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .col > header { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 2px; font-weight: 700; }
+  .col > header b { font-size: 12.5px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; display: grid; place-items: center; background: var(--card); }
+  .ord { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .ord .who { display: flex; align-items: center; gap: 10px; }
+  .ord .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--grey-soft); flex: none; }
+  .ord .lines { display: flex; align-items: center; gap: 6px; }
+  .ord .lines img { width: 30px; height: 30px; border-radius: 8px; }
+  .ord .lines p { font-size: 13.5px; color: var(--muted); margin-left: 4px; }
+  .ord .tot { display: flex; justify-content: space-between; align-items: center; }
+  .acts { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .acts .btn { height: 38px; font-size: 14px; }
+  .acts .btn--ghost { padding: 0 14px; }
+  .mini { padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+</style></head>
+<body>
+<div class="desk">
+  <aside class="side">
+    <span class="logo"><svg viewBox="0 -960 960 960"><path d="m185-560-77-74q-12-11-11.5-28t11.5-28q11-11 28-11t28 11l38 38v-8q2-13 7.5-24t14.5-20l113-113q11-11 25.5-17t30.5-6h174q16 0 30.5 6t25.5 17l113 113q9 9 14.5 20.5T758-659v7l38-38q11-11 28-11t28 11q12 12 11.5 28.5T851-634l-76 74H185Zm463 400H312q-32 0-55-21t-25-53l-20-264h536l-20 264q-2 32-25 53t-55 21Z"/></svg>Algo Que Pedir</span>
+    <a class="on"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Pedidos</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 20V4c2.5 1 3.5 4 3.5 7H16"/></svg>Menú</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="M12 21c4.5 0 7-3.6 7-8 0-5-4-8-7-10-3 2-7 5-7 10 0 4.4 2.5 8 7 8Z"/><path d="M12 21V11"/></svg>Ingredientes</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5h16M10 20v-5h4v5"/></svg>Mi local</a>
+    <div class="shop"><img src="../img/local1.jpg" alt=""><div><p style="font-weight:700;font-size:14px">Pizzería Don Mateo</p><p class="muted" style="font-size:12px">Av. Corrientes</p></div></div>
+  </aside>
+  <main class="main">
+    <div class="hd"><div><p class="muted" style="font-weight:600;font-size:14px">Jueves</p><h1>Pedidos actuales</h1></div>
+      <div class="row"><span class="badge badge--grey" style="height:32px;padding:0 14px;font-size:13.5px">1 cancelado hoy</span></div></div>
+    <div class="board">
+      <section class="col">
+        <header><span class="row" style="gap:8px"><span class="badge badge--amber">Pendiente</span></span><b>2</b></header>
+        <article class="card ord">
+          <div class="row between"><div class="who"><span class="av">AG</span><div><p style="font-weight:700">Ana Gómez</p><p class="muted" style="font-size:12.5px">#31 · entrega 13:30</p></div></div><span class="price">$8.420</span></div>
+          <div class="lines"><img src="../img/pizza.jpg" alt=""><img src="../img/ensalada.jpg" alt=""><p>3 platos · Efectivo</p></div>
+          <div class="acts"><span class="btn">Marcar preparado</span><span class="btn btn--ghost">Cancelar</span></div>
+        </article>
+        <article class="card ord">
+          <div class="row between"><div class="who"><span class="av">LF</span><div><p style="font-weight:700">Luis Fernández</p><p class="muted" style="font-size:12.5px">#32 · entrega 13:45</p></div></div><span class="price">$7.380</span></div>
+          <div class="lines"><img src="../img/hamburga.jpg" alt=""><img src="../img/alitas.jpg" alt=""><p>2 platos · QR +5%</p></div>
+          <div class="acts"><span class="btn">Marcar preparado</span><span class="btn btn--ghost">Cancelar</span></div>
+        </article>
+      </section>
+      <section class="col">
+        <header><span class="badge badge--accent">Preparado</span><b>2</b></header>
+        <article class="card ord">
+          <div class="row between"><div class="who"><span class="av">JP</span><div><p style="font-weight:700">Juan Perez</p><p class="muted" style="font-size:12.5px">#27 · entrega 13:10</p></div></div><span class="price">$6.761</span></div>
+          <div class="lines"><img src="../img/pizza.jpg" alt=""><img src="../img/hamburga.jpg" alt=""><p>2 platos · QR +5%</p></div>
+          <div class="acts"><span class="btn">Marcar entregado</span><span class="btn btn--ghost">Cancelar</span></div>
+        </article>
+        <article class="card ord">
+          <div class="row between"><div class="who"><span class="av">FR</span><div><p style="font-weight:700">Fabio Ruiz</p><p class="muted" style="font-size:12.5px">#29 · entrega 13:20</p></div></div><span class="price">$6.190</span></div>
+          <div class="lines"><img src="../img/pasta.jpg" alt=""><img src="../img/pastel.jpg" alt=""><p>2 platos · Tarjeta +5%</p></div>
+          <div class="acts"><span class="btn">Marcar entregado</span><span class="btn btn--ghost">Cancelar</span></div>
+        </article>
+      </section>
+      <section class="col">
+        <header><span class="badge badge--green">Entregado</span><b>14</b></header>
+        <article class="card mini"><span class="av" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--grey-soft)">AG</span><div class="grow"><p style="font-weight:600;font-size:14px">Ana Gómez · #26</p><p class="muted" style="font-size:12.5px">12:50 · Efectivo</p></div><span class="price">$5.300</span></article>
+        <article class="card mini"><span class="av" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--grey-soft)">LF</span><div class="grow"><p style="font-weight:600;font-size:14px">Luis Fernández · #24</p><p class="muted" style="font-size:12.5px">12:35 · QR</p></div><span class="price">$9.140</span></article>
+        <article class="card mini"><span class="av" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--grey-soft)">JP</span><div class="grow"><p style="font-weight:600;font-size:14px">Juan Perez · #22</p><p class="muted" style="font-size:12.5px">12:10 · Tarjeta</p></div><span class="price">$4.870</span></article>
+        <article class="card mini"><span class="av" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--grey-soft)">FR</span><div class="grow"><p style="font-weight:600;font-size:14px">Fabio Ruiz · #21</p><p class="muted" style="font-size:12.5px">11:55 · Efectivo</p></div><span class="price">$7.020</span></article>
+      </section>
+    </div>
+  </main>
+</div>
+</body></html>

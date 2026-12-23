@@ -1,0 +1,81 @@
+/* Algo Que Pedir page CSS: only what sits inside a visual and the kit lacks, plus one --p-h per card group.
+   Loaded after the kit's stylesheets and the :root block (app/layout.tsx). */
+
+/* the logo: the takeaway box in the cobalt accent beside the name */
+.logo-mark { fill: var(--p-accent); flex: none; }
+.nav__logo .logo-mark { height: 1.2em; width: 1.2em; }
+/* the narrowest phones: the 14-letter name keeps the menu button on the .wrap line */
+@media (max-width: 359px) { .nav__logo { font-size: 14px; gap: 5px; } }
+.logo-mark--h1 { display: inline-block; width: .82em; height: .82em; vertical-align: -.1em; margin-inline: .02em; }
+.footer__mark { gap: var(--s-3); }
+.footer__mark .logo-mark { width: 1em; height: 1em; fill: var(--ink); }
+
+/* a redesigned screen, framed as a window or a phone: the app's own bars are the chrome */
+.shot > img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 0 0 1px color-mix(in oklab, var(--p-ink) 10%, transparent), 0 30px 70px -30px rgb(11 12 14 / .45); }
+
+/* the hero window: the three phones in one picture, centred under the headline. The piece ends at the
+   window's foot, so the picture is cut there (its top half shows, as the dealt hero's window does); a phone
+   narrows the piece to one phone's width and keeps the picture at its size, so only the middle phone shows */
+.hero--centred .hero__window > .ly-piece.phones { bottom: 0; overflow: hidden; display: flex; justify-content: center; }
+.hero--centred .phones img { display: block; width: min(880px, 100%); height: 100%; object-fit: cover; object-position: 50% 0; }
+@media (max-width: 639px) {
+  .hero--centred .hero__window > .ly-piece.phones { width: 268px; left: 50%; transform: translateX(-50%); }
+  .hero--centred .phones img { width: 860px; max-width: none; flex: none; }
+}
+
+/* the shop panel rises out of the lit frame, cut by its bottom under the fade */
+.shot-frame > .stage > .shot { width: min(var(--w), 100% - 48px); }
+/* a tablet: the frame is taller than a 16:9 screen at its width, so the screen grows and the frame cuts it at the right */
+@media (min-width: 640px) and (max-width: 1023px) { .shot-frame > .stage > .shot { left: var(--s-7); width: 1180px; } }
+/* a phone: the frame is far taller than the panel at its width, so the panel grows to fill it and the frame
+   cuts it at the right (the sidebar and the pending column show) */
+@media (max-width: 639px) { .shot-frame > .stage > .shot { left: var(--s-5); width: 1100px; max-width: none; } }
+
+/* the feature group's panels: one height, a lower one when the four cards stack on a phone */
+#funciones .panel { --p-h: 336px; }
+@media (min-width: 640px) and (max-width: 1023px) { #funciones .panel { --p-h: max(336px, calc(100svh - 560px)); } }
+@media (max-width: 639px) { #funciones .panel { --p-h: 120px; } }
+@media (max-width: 639px) { #funciones .wrap > .grid .panel { --p-h: 180px; } }
+#funciones .dg { position: absolute; inset: 0; }
+/* a phone screen in a panel: centred, the device's corners, cut by the panel's foot */
+.phone-in-panel { left: 50% !important; width: var(--w); translate: -50% 0; }
+.phone-in-panel > img { border-radius: 30px; box-shadow: 0 0 0 5px #0b0c0e, 0 30px 60px -30px rgb(11 12 14 / .5); }
+@media (max-width: 639px) { .phone-in-panel { width: 200px; } }
+
+/* the order's states: the statement set large on one screen, its line under it */
+.statement__body { display: grid; align-content: center; justify-items: start; gap: var(--s-6); }
+.statement__body .mo-lt__type { max-width: 18ch; font-weight: var(--display-weight); font-size: clamp(44px, 7.4vw, 116px); }
+.statement__body .t-lead { max-width: 52ch; }
+/* the order's states fill what the screen leaves under the statement; a phone gives them a fixed height */
+#estados .wrap { display: flex; flex-direction: column; }
+.states-frame { flex: 1 1 0; min-height: 260px; margin-top: var(--s-8); }
+.states-frame > .dg { position: absolute; inset: 0; }
+@media (max-width: 639px) { .states-frame { flex: none; height: 380px; } }
+/* the compact diagram's captions keep their own width (the 40px tile would wrap them) */
+.dg[data-tier="c"] .dg-cap { width: max-content; }
+
+/* the stack: twelve tools, six across from 1024, four on a tablet, two on a phone */
+.stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-7); grid-auto-rows: 1fr; flex: 1 1 0; min-height: 0; }
+.stack-grid > .ic-cell { align-content: space-between; padding: var(--s-5); }
+@media (min-width: 640px) { .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .stack-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* the close's name set across the .wrap has room for its ascenders; on a phone the 12 letters of
+   "AlgoQuePedir" take a smaller size than the kit's so the word ends on the .wrap line */
+.close__word { line-height: 1.1; }
+@media (max-width: 639px) { .close__word { font-size: 12.5vw; } }
+
+/* the hero's line on the cool ground: the ink at 80%, which reads 7:1 where the palette's muted reads 5.2:1 */
+.hero .hero__c .hero__lead { color: color-mix(in oklab, var(--p-ink) 80%, var(--p-bg)); }
+
+/* the hero window's pause disc sits on the lit ground: its focus ring in the page's dark ink */
+.hero__window .loop-pause:focus-visible { outline-color: var(--p-ink); }
+
+/* the footer columns on a tablet: the name and line across, the three columns filling the row under it */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .closing__links > .grid > .span-4 { grid-column: 1 / -1; }
+  .closing__links > .grid > .footer__col { grid-column: auto / span 4; }
+}
+
+/* the questions take the screen (two on a phone) under the heading: the rows spread over it */
+#faq .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }

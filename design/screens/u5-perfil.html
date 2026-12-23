@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Perfil</title><link rel="stylesheet" href="app.css">
+<style>
+  .me { display: flex; align-items: center; gap: 14px; padding: 6px 0 18px; }
+  .av { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 20px; }
+  .blk { padding: 16px; margin-bottom: 12px; }
+  .blk h2 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .blk .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .crit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .c { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .c p.n { font-weight: 600; font-size: 14.5px; display: flex; justify-content: space-between; align-items: center; }
+  .c p.x { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .c.on { border: 2px solid var(--accent); background: var(--accent-soft); padding: 9px 11px; }
+  .c .check { width: 18px; height: 18px; border-radius: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 99px; font-size: 13.5px; font-weight: 600; }
+  .tag--yes { background: var(--green-soft); color: var(--green); }
+  .tag--no { background: #fde4e1; color: #b42318; }
+  .tag--add { border: 1px dashed #b9bfc9; color: var(--muted); }
+  .range { margin-top: 14px; height: 6px; border-radius: 99px; background: var(--line); position: relative; }
+  .range i { position: absolute; left: 0; top: 0; bottom: 0; width: 42%; border-radius: 99px; background: var(--accent); }
+  .range b { position: absolute; left: 42%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+</style></head>
+<body>
+<div class="phone">
+  <div class="status"><span>13:20</span><span class="dots"><i></i><i></i></span></div>
+  <div class="scroll">
+    <div class="me"><span class="av">JP</span><div><p style="font-weight:700;font-size:20px;letter-spacing:-.02em">Juan Perez</p><p class="muted" style="font-size:13.5px">Av. Córdoba · cliente desde 2025</p></div></div>
+    <div class="card blk">
+      <h2>Qué platos te mostramos</h2><p class="sub">Combiná criterios: un plato tiene que cumplir todos.</p>
+      <div class="crit">
+        <div class="c on"><p class="n">Vegano <span class="check"></span></p><p class="x">Sin ingredientes de origen animal</p></div>
+        <div class="c on"><p class="n">Impaciente <span class="check"></span></p><p class="x">Solo locales cercanos</p></div>
+        <div class="c"><p class="n">Exquisito</p><p class="x">Solo platos de autor</p></div>
+        <div class="c"><p class="n">Conservador</p><p class="x">Solo tus ingredientes preferidos</p></div>
+        <div class="c"><p class="n">Fiel</p><p class="x">Solo tus locales preferidos</p></div>
+        <div class="c"><p class="n">Marketinero</p><p class="x">Platos con tus palabras clave</p></div>
+      </div>
+    </div>
+    <div class="card blk">
+      <h2>Ingredientes</h2>
+      <div class="tags"><span class="tag tag--yes">+ Palta</span><span class="tag tag--yes">+ Tomate</span><span class="tag tag--yes">+ Arroz</span><span class="tag tag--no">− Leche</span><span class="tag tag--add">Agregar</span></div>
+    </div>
+    <div class="card blk">
+      <div class="row between"><h2>Distancia de cercanía</h2><span class="price">5 km</span></div>
+      <div class="range"><i></i><b></b></div>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5h-6v5H4Z"/></svg>Inicio</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Pedidos</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>Calificar</a>
+    <a class="on"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Perfil</a>
+  </nav>
+</div>
+</body></html>

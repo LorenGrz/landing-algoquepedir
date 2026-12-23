@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Pedido</title><link rel="stylesheet" href="app.css">
+<style>
+  .top { display: flex; align-items: center; gap: 12px; padding: 6px 0 16px; }
+  .round { width: 40px; height: 40px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; }
+  .state { padding: 18px; background: var(--accent); color: #fff; border: 0; }
+  .state .k { font-size: 13px; opacity: .8; font-weight: 500; }
+  .state .v { font-size: 26px; font-weight: 700; letter-spacing: -.03em; margin-top: 2px; }
+  .state .eta { margin-top: 14px; display: flex; gap: 8px; }
+  .state .eta span { background: #ffffff26; border-radius: 99px; padding: 6px 12px; font-size: 13.5px; font-weight: 600; }
+  .steps { padding: 18px 18px 6px; margin-top: 12px; }
+  .step { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; padding-bottom: 18px; position: relative; }
+  .step::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .step.done::before { background: var(--accent); }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); display: grid; place-items: center; }
+  .done .dot, .now .dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .now .dot { box-shadow: 0 0 0 5px var(--accent-soft); }
+  .step p.t { font-weight: 600; }
+  .step p.s { font-size: 13px; color: var(--muted); }
+  .step .h { font-size: 13px; color: var(--muted); }
+  .rate { padding: 16px; margin-top: 12px; }
+  .rate .shop { display: flex; gap: 12px; align-items: center; }
+  .rate img { width: 48px; height: 48px; border-radius: 12px; }
+  .stars5 { display: flex; gap: 8px; margin-top: 14px; }
+  .stars5 svg { width: 34px; height: 34px; }
+</style></head>
+<body>
+<div class="phone">
+  <div class="status"><span>12:58</span><span class="dots"><i></i><i></i></span></div>
+  <div class="scroll">
+    <div class="top"><span class="round"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></span><div><p style="font-weight:700;font-size:19px;letter-spacing:-.02em">Pedido #27</p><p class="muted" style="font-size:13px">Pizzería Don Mateo · 2 platos · QR</p></div></div>
+    <div class="card state"><p class="k">Estado del pedido</p><p class="v">Preparado</p><p style="font-size:14px;opacity:.9;margin-top:2px">El local ya lo tiene listo para el delivery.</p><div class="eta"><span>Entrega 13:10</span><span>$6.761</span></div></div>
+    <div class="card steps">
+      <div class="step done"><span class="dot"><svg class="ic" viewBox="0 0 24 24" style="width:15px;height:15px;stroke-width:3"><path d="m5 12 5 5 9-10"/></svg></span><div><p class="t">Pendiente</p><p class="s">El local recibió tu pedido</p></div><span class="h">12:34</span></div>
+      <div class="step now"><span class="dot"><svg class="ic" viewBox="0 0 24 24" style="width:15px;height:15px;stroke-width:3"><path d="m5 12 5 5 9-10"/></svg></span><div><p class="t">Preparado</p><p class="s">Listo para salir</p></div><span class="h">12:55</span></div>
+      <div class="step"><span class="dot"></span><div><p class="t muted">Entregado</p><p class="s">Te avisamos cuando llegue</p></div><span class="h"></span></div>
+    </div>
+    <div class="card rate">
+      <p style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px">Pendiente de calificar · quedan 5 días</p>
+      <div class="shop"><img src="../img/imagen-local.jpg" alt=""><div><p style="font-weight:700">La casa de Juan</p><p class="muted" style="font-size:13px">Pedido entregado el jueves</p></div></div>
+      <div class="stars5">
+        <svg class="ic ic--fill stars" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+        <svg class="ic ic--fill stars" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+        <svg class="ic ic--fill stars" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+        <svg class="ic ic--fill stars" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" style="color:#c9ced6"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+      </div>
+      <div class="input" style="margin-top:12px;color:var(--muted);height:44px">Contá cómo te fue (opcional)</div>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5h-6v5H4Z"/></svg>Inicio</a>
+    <a class="on"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Pedidos</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>Calificar</a>
+    <a><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Perfil</a>
+  </nav>
+</div>
+</body></html>
